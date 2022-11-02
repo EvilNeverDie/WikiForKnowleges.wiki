@@ -52,35 +52,19 @@ True`
 
 yield является законным только внутри определения функции, и включение yield в определение функции заставляет его возвращать генератор.
 
-`def func():
-    yield 'I am'
-    yield 'a generator!'
-    
-func()
-<generator object func at 0x7fde10f43b30>
-func().__next__()
-'I am'
-func().__next__()
-'I am'
-gen = func()
-gen.__next__()
-'I am'
-gen.__next__()
-'a generator!'
-gen.__next__()
-Traceback (most recent call last):
-  File "/usr/lib/python3.8/code.py", line 90, in runcode
-    exec(code, self.locals)
-  File "<input>", line 1, in <module>
-StopIteration`
+
+![image](https://user-images.githubusercontent.com/46637021/199517616-fe5fbaa8-ec12-405c-8c34-9c310934aa19.png)
+
 
 Можно получить данные программно, например:
 
-def func(an_iterable):
-    for item in an_iterable:
-        yield item
-Приведенный выше простой генератор также эквивалентен приведенному ниже - начиная с Python 3.3, вы можете использовать[yield from](https://www.python.org/dev/peps/pep-0380/):
+`def func(an_iterable):`
+    `for item in an_iterable:`
+        `yield item`
 
-def func(an_iterable):
-    yield from an_iterable
-Однако yield fromон также допускает делегирование субгенераторам, что будет объяснено в следующем разделе о совместном делегировании с суб-сопрограммами.
+Приведенный выше простой генератор также эквивалентен приведенному ниже - начиная с Python 3.3, вы можете использовать[yield from]
+
+`def func(an_iterable):`
+    `yield from an_iterable`
+
+Однако yield from также допускает делегирование субгенераторам, что будет объяснено в следующем разделе о совместном делегировании с суб-сопрограммами.
