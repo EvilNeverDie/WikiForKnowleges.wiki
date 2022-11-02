@@ -35,11 +35,13 @@
 
 Генератор является итератором. (Его можно использовать как итератор (проход по последовательности))
 
-`from types import GeneratorType
+```Python
+from types import GeneratorType
 from collections.abc import Iterator
 
 >>> issubclass(GeneratorType, Iterator)
-True`
+True
+```
 
 Итератор не != является генератором. (Он не может создавать какие - либо значения.)
 
@@ -58,13 +60,18 @@ yield является законным только внутри определ
 
 Можно получить данные программно, например:
 
-```def func(an_iterable):
-       for item in an_iterable:
-           yield item```
+
+```Python
+def func(an_iterable):
+   for item in an_iterable:
+       yield item
+```
 
 Приведенный выше простой генератор также эквивалентен приведенному ниже - начиная с Python 3.3, вы можете использовать[yield from]
 
-```def func(an_iterable):
-       yield from an_iterable```
+```Python
+def func(an_iterable):
+       yield from an_iterable
+```
 
 Однако yield from также допускает делегирование субгенераторам, что будет объяснено в следующем разделе о совместном делегировании с суб-сопрограммами.
