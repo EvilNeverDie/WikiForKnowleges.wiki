@@ -58,16 +58,13 @@ yield является законным только внутри определ
 
 Можно получить данные программно, например:
 
-`def func(an_iterable):`
-
-    `for item in an_iterable:`
-
-        `yield item`
+`def func(an_iterable):
+    for item in an_iterable:
+       yield item`
 
 Приведенный выше простой генератор также эквивалентен приведенному ниже - начиная с Python 3.3, вы можете использовать[yield from]
 
 `def func(an_iterable):
-
     yield from an_iterable`
 
 Однако yield from также допускает делегирование субгенераторам, что будет объяснено в следующем разделе о совместном делегировании с суб-сопрограммами.
