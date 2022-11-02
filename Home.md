@@ -2,7 +2,7 @@ Welcome to the WikiForKnowleges wiki!
 
 Все знания будут разбиты по категориям
 
-1. Python
+1. [Python](https://github.com/EvilNeverDie/WikiForKnowleges/wiki/Python-knowleges)
 2. Math
 3. Databases
 4. Web
