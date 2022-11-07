@@ -75,3 +75,73 @@ def func(an_iterable):
 ```
 
 Однако yield from также допускает делегирование субгенераторам, что будет объяснено в следующем разделе о совместном делегировании с суб-сопрограммами.
+
+
+# **Что такое декораторы?**
+
+**Декоратор** — это функция, которая позволяет обернуть другую функцию для расширения её функциональности без непосредственного изменения её кода. Декоратор — это всего лишь функция (которая, в качестве аргумента, принимает другую функцию).
+
+```Python
+def retry(func):
+    def _wrapper(*args, **kwargs):
+        try:
+            func(*args, **kwargs)
+        except:
+            time.sleep(1)
+            func(*args, **kwargs)
+    return _wrapper
+
+@retry
+def might_fail():
+    print("might_fail")
+    raise Exception
+
+might_fail()
+
+might_fall = retry(might_fall)
+```
+
+В некоторых случаях нужно, чтобы декораторы принимали бы дополнительные аргументы.
+
+```Python
+def retry(max_retries):
+    def retry_decorator(func):
+        def _wrapper(*args, **kwargs):
+            for _ in range(max_retries):
+                try:
+                    func(*args, **kwargs)
+                except:
+                    time.sleep(1)
+        return _wrapper
+    return retry_decorator
+
+
+@retry(2)
+def might_fail():
+    print("might_fail")
+    raise Exception
+
+
+might_fail()
+```
+
+**Объекты-декораторы**
+
+Напоследок стоит упомянуть, что не только функции, а любые вызываемые объекты могут быть декоратором. Экземпляры классов/объекты с методом __call__() тоже можно вызывать, поэтому их можно использовать в качестве декораторов. Эту функциональность можно использовать для создания декораторов, хранящих какое-то состояние.
+
+```Python
+class MyDecorator:
+    def __init__(self, function):
+        self.function = function
+        self.counter = 0
+    
+    def __call__(self, *args, **kwargs):
+        self.function(*args, **kwargs)
+        self.counter+=1
+        print(f"Called {self.counter} times")
+
+
+@MyDecorator
+def some_function():
+    return 42
+```
