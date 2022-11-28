@@ -7,6 +7,6 @@ Welcome to the WikiForKnowleges wiki!
 3. Databases
 4. Web
 5. Programming theory
-6. Computer Science
+6. [Computer Science](https://github.com/EvilNeverDie/WikiForKnowleges/wiki/Computer-Science)
 
 
