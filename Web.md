@@ -65,3 +65,7 @@ HTTP-серверами как запрос на обновление.
      |                     Payload Data continued ...                |
      +---------------------------------------------------------------+
 
+# **Oauth 2**
+
+
+![image](https://github.com/EvilNeverDie/WikiForKnowleges/assets/46637021/149a8fea-133e-4d15-a74c-b10cf78064a3)
