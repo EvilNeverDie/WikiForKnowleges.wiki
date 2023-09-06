@@ -99,6 +99,28 @@ SELECT * FROM profitable_products
 ORDER BY units_in_stock DESC;
 ```
 
+# **update + insert, also as upsert, on conflict**
+
+**ON CONFLICT** - Предложение ON CONFLICT позволяет задать действие, заменяющее возникновение ошибки при нарушении ограничения уникальности или ограничения-исключения.
+
+Пример игнорирования ошибки
+
+```SQL
+INSERT INTO myCoffee (NAME, preference)
+	VALUES('Joe','Iced Tea') 
+	ON CONFLICT (name) 
+	DO NOTHING;
+```
+Пример вызов метода update в случае ошибки
+
+```SQL
+INSERT INTO myCoffee (name, preference)
+	VALUES('Joe','Iced Tea is my 2nd favorite') 
+	ON CONFLICT (name) 
+	DO UPDATE SET preference = EXCLUDED.preference || ';' || myCoffee.preference;
+```
+
+
 # **Шардирование(партиционирование) баз данных**
 
 **Шардинг (сhorizontal partitioning)** - это разделение строк одной таблицы на несколько разных таблиц, известных как разделы. Каждый раздел имеет одинаковую схему и столбцы, но разные строки. Данные, хранящиеся в каждом разделе уникальны, и не зависят от данных, хранящихся в других разделах. РЕЖЕМ ГОРИЗОНТАЛЬНО!
