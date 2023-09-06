@@ -120,6 +120,40 @@ INSERT INTO myCoffee (name, preference)
 	DO UPDATE SET preference = EXCLUDED.preference || ';' || myCoffee.preference;
 ```
 
+# **Возврат данных из изменённых строк, returning**
+
+Это получение данных из модифицируемых строк в процессе их обработки. Это возможно с использованием предложения RETURNING, которое можно задать для команд INSERT, UPDATE и DELETE. Применение RETURNING позволяет обойтись без дополнительного запроса к базе для сбора данных.
+
+Получение id после insert
+```
+db=# INSERT INTO clients(name) VALUES('Denis') RETURNING id;
+  id
+-------
+ 10001
+(1 row)
+```
+Получение результата обновленной строки
+
+```
+db=# UPDATE accounts SET balance = balance - 100 WHERE id = _id RETURNING balance;
+  balance
+-----------
+   200.5
+(1 row)
+```
+RETURNING может возвращать не только данные одной строки, но и все измененные/обработанные строки для UPDATE и DELETE.
+
+Пример, когда RETURNING возвращает список удаленных записей.
+
+```
+db=# DELETE FROM customers RETURNING *;
+ id   |  name
+------+--------
+ 1950 | Hana
+ 2709 | Maritza
+ 9192 | Miya
+ 6437 | Jamil
+```
 
 # **Шардирование(партиционирование) баз данных**
 
