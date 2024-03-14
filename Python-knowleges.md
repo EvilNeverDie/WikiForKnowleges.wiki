@@ -282,3 +282,33 @@ expression, идущее после with должно возвращать об�
 
 ![image](https://user-images.githubusercontent.com/46637021/222445437-c11ba28d-3eaa-4044-96a8-009e3f9f6cc8.png)
 
+# **Почему у __new__ нет декоратора classmethod ?**
+
+Почему в new методе нет class decorator? Например:
+
+```Python
+class MyClass:
+    @staticmethod
+    def __new__(cls, *args, **kwargs):
+        pass
+```
+Это метод - исключение. Для __new__ будет применяться staticmethod автоматически при создании класса, если увидит, что вы определили __new__ без применения staticmethod.
+
+Ниже представлена реализация
+
+```Python
+    /* Special-case __new__: if it's a plain function,
+       make it a static function */
+    tmp = _PyDict_GetItemId(dict, &PyId___new__);
+    if (tmp != NULL && PyFunction_Check(tmp)) {
+        tmp = PyStaticMethod_New(tmp);
+        if (tmp == NULL)
+            goto error;
+        if (_PyDict_SetItemId(dict, &PyId___new__, tmp) < 0) {
+            Py_DECREF(tmp);
+            goto error;
+        }
+        Py_DECREF(tmp);
+    }
+```
+
