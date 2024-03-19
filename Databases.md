@@ -331,3 +331,68 @@ SELECT * FROM accounts WHERE acc_no = 2 FOR SHARE;
 Вот как выглядит общая матрица совместимости режимов.
 
 ![image](https://github.com/EvilNeverDie/WikiForKnowleges/assets/46637021/963fcc40-49af-4a28-b716-f13487bd7f41)
+
+
+# **Оператор having в sql**
+
+Для фильтрации групп мы должны использовать оператор HAVING.
+
+```SQL
+SELECT home_type, AVG(price) as avg_price FROM Rooms
+GROUP BY home_type
+HAVING avg_price > 50
+```
+
+# **Порядок выполнения SQL запроса**
+
+![image](https://github.com/EvilNeverDie/WikiForKnowleges/assets/46637021/f0152d22-73e1-4a95-9580-bed163f55744)
+
+
+# **Функции и хранимые процедуры в SQL**
+
+![image](https://github.com/EvilNeverDie/WikiForKnowleges/assets/46637021/490416cc-37ad-40de-bf83-ee2c487e7b1d)
+
+В следующем блоке кода показано создание простой функции, которая вычисляет стоимость самой дорогой покупки определенного пользователя.
+
+```SQL
+CREATE OR REPLACE FUNCTION findMostExpensivePurchase(customer_id int)
+    RETURNS numeric(10, 2)
+    LANGUAGE plpgsql
+AS
+$$
+DECLARE
+    itemCost numeric(10, 2);
+begin
+    SELECT MAX(cost)
+    INTO itemCost
+    FROM purchases
+    WHERE user_id = customer_id;
+    RETURN itemCost;
+end;
+$$;
+```
+Функции MySQL используются, когда необходимо вернуть значение, оформив вашу логику в виде SQL-выражения.
+
+
+Создание хранимой процедуры
+
+```SQL
+CREATE OR REPLACE PROCEDURE transfer(sourceAccountId bigInt, destinationAccountId bigInt, amount Integer)
+language plpgsql
+as $$
+begin
+    update accounts
+    set balance = accounts.balance - amount
+    where id = sourceAccountId;
+
+    update accounts
+    set balance = balance + amount
+    where id = destinationAccountId;
+
+    commit;
+end;
+```
+
+Microsoft SQL Server компилирует хранимую процедуру и создает план выполнения один раз, а затем повторно использует этот план выполнения. Это приводит к повышению производительности в случае многократного вызова хранимой процедуры, ведь теперь обработчику запросов не нужно создавать новый план и поэтому обработка процедуры занимает меньше времени. Если в таблицах и в данных, с которыми работает хранимая процедура, произошли значительные изменения, то наличие предварительно скомпилированного плана наоборот может вызвать замедление работы процедуры. В этом случае необходимо принудительно перекомпилировать процедуру, и тем самым создать новый план выполнения.
+
+
