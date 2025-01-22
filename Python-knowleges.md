@@ -312,3 +312,27 @@ class MyClass:
     }
 ```
 
+# **задача с расчетом коллличества экземпляров класса**
+
+```
+class a:
+    # this is used to print the number
+    # of instances of a class
+    counter = 0
+
+    # constructor of geeks class
+    def __init__(self):
+        # increment
+        a.counter += 1
+
+class b(a):
+    pass
+
+# object or instance of geeks class
+g1 = a()
+g2 = a()
+g3 = a()
+g4 = b()
+print(a.counter)
+# a.counter == 4
+```
