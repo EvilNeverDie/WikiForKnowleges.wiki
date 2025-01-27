@@ -54,7 +54,44 @@ asyncio.run(main())
 
 Задача — это частный случай футуры, предназначенный для оборачивания корутины.
 
+# **Цикл событий Event Loop**
 
+Цикл событий (event loop) — это программная конструкция, которая ожидает возникновения событий, а затем передает их обработчику событий.
+Метод (asyncio.run()) представляет собой блокирующий вызов, который блокирует до тех пор, пока не завершится переданная корутина. Пример программы:
+
+```
+async def do_something_important():
+    await asyncio.sleep(10)
+if __name__ == "__main__":
+  asyncio.run(do_something_important())
+```
+
+Запуск нескольких циклов событий
+Вам никогда не придется самостоятельно запускать цикл событий. Вместо этого следует использовать API более высокого уровня для отправки корутин. В учебных целях мы продемонстрируем запуск цикла событий в одном потоке.
+
+В приведенном ниже примере кода используется API asyncio.new_event_loop() для получения нового цикла событий и последующего использования его для запуска другой корутины.
+
+```
+
+def launch_event_loops():
+    # get a new event loop
+    loop = asyncio.new_event_loop()
+    # set the event loop for the current thread
+    asyncio.set_event_loop(loop)
+    # run a coroutine on the event loop
+    loop.run_until_complete(do_something_important(random.randint(1, 5)))
+    # remember to close the loop
+    loop.close()
+if __name__ == "__main__":
+    t1 = Thread(target=launch_event_loops)
+    t2 = Thread(target=launch_event_loops)
+    t1.start()
+    t2.start()
+    print("Is event loop running in thread {0} = {1}\n".format(current_thread().getName(),
+                                                         asyncio.get_event_loop().is_running()))
+    t1.join()
+    t2.join()
+```
 
 # **Как запускать асинк в синке и чем черевато?**
 
