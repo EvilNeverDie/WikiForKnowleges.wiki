@@ -59,6 +59,12 @@ asyncio.run(main())
 Цикл событий (event loop) — это программная конструкция, которая ожидает возникновения событий, а затем передает их обработчику событий.
 Метод (asyncio.run()) представляет собой блокирующий вызов, который блокирует до тех пор, пока не завершится переданная корутина. Пример программы:
 
+Функция [run()](https://docs-python.ru/standart-library/modul-asyncio-python/funktsija-asyncio-run-modulja-asyncio/) модуля [asyncio](https://docs-python.ru/standart-library/modul-asyncio-python/) выполнит сопрограмму coro и вернет результат ее работы.
+
+Функция asyncio.run() создает новый [цикл событий](https://docs-python.ru/standart-library/modul-asyncio-python/tsikly-sobytij-modulja-asyncio/), запускает переданную [сопрограмму](https://docs-python.ru/tutorial/sintaksis-async-await-python/soprogrammy-korutiny-async-def/) coro и в конце закрывает цикл событий. Если в программе используются асинхронные генераторы или пул потоков, то функция завершит их работу.
+
+Функция asyncio.run() не может быть вызвана, когда другой цикл событий asyncio выполняется в том же потоке.
+
 ```
 async def do_something_important():
     await asyncio.sleep(10)
