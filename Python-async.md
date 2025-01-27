@@ -151,3 +151,50 @@ result = get_chat_id(«django»)
 Вы видите, как легко создать неблокирующую функцию, которая «случайно» становится блокирующей, если программист не знает обо всём, что её вызывает. Вот почему я рекомендую никогда не вызывать ничего синхронного из асинхронной функции, не убедившись в безопасности этого или не зная заранее, что это неблокирующая функция стандартной библиотеки, например os.path.join.
 
 Но что безопасно? В мире синхронизации потоки — это наш единственный встроенный вариант для параллельной обработки, поэтому мы можем запустить новый поток, запустить в нём функцию синхронизации, а затем приостановить нашу корутину и вернуть управление циклу обработки событий, пока поток не завершится и не будет получен результат.
+
+
+# **Декораторы для корутин в asyncio**
+
+Декораторы для асинхронных функций пишутся как и для обычных только возвращать нужно корутину, а не функцию.
+
+```
+import timeit
+
+import asyncio
+
+
+def plusplus(func):
+    async def wrapped():
+        await asyncio.sleep(1)
+        return await func() + 1
+    return wrapped
+
+
+@plusplus
+async def one():
+    await asyncio.sleep(2)
+    return 1
+
+loop = asyncio.get_event_loop()
+
+start = timeit.default_timer()
+print(loop.run_until_complete(one()))  # return 2
+stop = timeit.default_timer()
+print(stop - start)  # minimum 3 seconds
+
+
+@plusplus
+@plusplus
+@plusplus
+@plusplus
+async def one():
+    await asyncio.sleep(2)
+    return 1
+
+start = timeit.default_timer()
+print(loop.run_until_complete(one()))  # return 5
+stop = timeit.default_timer()
+print(stop - start)  # minimum 6 seconds
+```
+
+
